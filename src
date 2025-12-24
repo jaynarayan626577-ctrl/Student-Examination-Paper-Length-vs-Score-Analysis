@@ -1,0 +1,22 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Dataset with Student ID
+data = {
+    'Student_ID': ['S01', 'S02', 'S03', 'S04', 'S05', 'S06'],
+    'Answer_Length': [450, 700, 300, 900, 600, 500],
+    'Marks_Scored': [62, 78, 55, 85, 72, 65]
+}
+
+df = pd.DataFrame(data)
+
+# Scatter plot with single student points and IDs
+plt.scatter(df['Answer_Length'], df['Marks_Scored'])
+
+for i in range(len(df)):
+    plt.text(df['Answer_Length'][i], df['Marks_Scored'][i], df['Student_ID'][i])
+
+plt.xlabel('Answer Length (words)')
+plt.ylabel('Marks Scored')
+plt.title('Answer Length vs Marks Scored (Individual Students)')
+plt.show()
